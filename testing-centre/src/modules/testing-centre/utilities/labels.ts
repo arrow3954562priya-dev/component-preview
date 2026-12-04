@@ -1,0 +1,70 @@
+import type { TestingCentreLabelOverrides, TestingCentreLabels } from '../types';
+
+export const DEFAULT_LABELS: TestingCentreLabels = {
+  title: 'Application Testing Centre',
+  runTests: 'Run tests',
+  cancelRun: 'Cancel run',
+  resumeRun: 'Resume run',
+  retry: 'Retry',
+  diagnose: 'Diagnose',
+  technicalDetails: 'View technical details',
+  markManual: 'Mark for manual verification',
+  recordManual: 'Submit manual result',
+  printReport: 'Print report',
+  tabChecklist: 'Checklist',
+  tabHistory: 'History',
+  tabReport: 'Report',
+  sourceAutomated: 'Automated check',
+  sourceManual: 'Manual verification',
+  progressUnavailable: 'Progress information not available',
+  migrationNotConfirmed: 'Migration not confirmed',
+  migrationConfirmed: 'Migration confirmed by the host platform',
+  requestFailed: 'The request could not be completed. Test results have not changed.',
+  requestPending: 'Request sent…',
+  status: {
+    not_tested: 'Not tested',
+    queued: 'Queued',
+    running: 'Running',
+    passed: 'Passed',
+    failed: 'Failed',
+    blocked: 'Blocked',
+    cancelled: 'Cancelled',
+    interrupted: 'Interrupted',
+    not_applicable: 'Not applicable',
+    manual_verification_required: 'Needs manual verification',
+  },
+  category: {
+    runtime_compatibility: 'Runtime compatibility',
+    dependency_installation: 'Dependency installation',
+    backend_startup: 'Backend startup',
+    frontend_rendering: 'Frontend rendering',
+    api_connectivity: 'API connectivity',
+    database_identity: 'Database identity',
+    authentication: 'Authentication',
+    business_functionality: 'Business functionality',
+    data_persistence: 'Data persistence',
+    restart_recovery: 'Restart and recovery',
+  },
+  overall: {
+    no_tests: 'No applicable tests. The application is not verified.',
+    revision_mismatch: 'These results belong to a different application revision. The current application is not verified.',
+    not_started: 'Not tested yet. The application is not verified.',
+    in_progress: 'Testing in progress. The application is not verified yet.',
+    failed: 'One or more tests failed. The application is not verified.',
+    awaiting_manual: 'Waiting for manual verification. The application is not verified yet.',
+    incomplete: 'Testing is incomplete. The application is not verified.',
+    passed_automated: 'All applicable tests passed (automated checks).',
+    passed_with_manual: 'All applicable tests passed, including manually verified tests.',
+  },
+};
+
+export function mergeLabels(o?: TestingCentreLabelOverrides): TestingCentreLabels {
+  if (!o) return DEFAULT_LABELS;
+  return {
+    ...DEFAULT_LABELS,
+    ...o,
+    status: { ...DEFAULT_LABELS.status, ...o.status },
+    category: { ...DEFAULT_LABELS.category, ...o.category },
+    overall: { ...DEFAULT_LABELS.overall, ...o.overall },
+  };
+}

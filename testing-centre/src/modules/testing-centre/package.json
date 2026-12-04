@@ -1,0 +1,14 @@
+{
+  "name": "@pb/testing-centre",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone Application Testing Centre UI module (source distribution).",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "sideEffects": ["*.css"],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
